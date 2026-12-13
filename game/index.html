@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunspire Tactics — 6 classes, 7 enemy kinds, 6 missions, boss finale</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="title-screen" class="screen">
+    <div class="poster">
+      <div class="poster-left">
+        <p class="kicker">TURN-BASED TACTICS · KEYBOARD + MOUSE · OFFLINE</p>
+        <h1>SUNSPIRE<br>TACTICS</h1>
+        <p class="hook">Six dawn heroes. One stolen sun. Out-position the Ash Court on living terrain — cover, high ground and ember cracks decide every shot.</p>
+        <div class="counts">
+          <span><b>6</b> hero classes</span><span><b>7</b> enemy kinds</span>
+          <span><b>6</b> campaign missions</span><span><b>1</b> boss finale</span>
+          <span><b>8</b> terrain types</span><span><b>6</b> unique abilities</span>
+        </div>
+        <div class="howto">
+          <p><b>How to play:</b> click a hero (or Tab / 1–6) → blue tiles = move, red tiles = attack range.
+          Hover a foe for the damage forecast. Q = ability, U = undo move, E / Space = end turn.
+          Forest &amp; ruins give cover, hills give +hit, ember cracks burn, shrines heal.</p>
+        </div>
+        <div class="title-buttons">
+          <button id="play-btn" class="big-play">▶ PLAY CAMPAIGN</button>
+          <button id="skirmish-btn" class="mode-btn">Daily Skirmish</button>
+          <button id="endless-btn" class="mode-btn">Endless Dawn</button>
+        </div>
+        <div id="mission-list" class="mission-list"></div>
+      </div>
+      <div class="poster-right">
+        <h2>Meet the Dawn Company</h2>
+        <div id="hero-cards" class="hero-cards"></div>
+        <h2>Terrain wins battles</h2>
+        <div id="terrain-legend" class="terrain-legend"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="battle-screen" class="screen hidden">
+    <header id="battle-header">
+      <div>
+        <h2 id="mission-name">Mission</h2>
+        <p id="mission-goal">Goal</p>
+      </div>
+      <div id="turn-banner">TURN 1 · YOUR MOVE</div>
+      <div class="header-actions">
+        <button id="undo-btn">↩ Undo (U)</button>
+        <button id="end-turn-btn" class="end-turn">END TURN ▶ (E)</button>
+        <button id="menu-btn">Menu</button>
+      </div>
+    </header>
+    <div id="battle-layout">
+      <div id="board-wrap">
+        <div id="board" role="grid" aria-label="Tactics grid"></div>
+        <div id="board-legend">Blue = move · Red = attack range · ♣ forest cover · ▲ hill +hit · ◆ ruin cover · ✸ ember hazard · ☀ shrine heal · ≈ river blocks</div>
+      </div>
+      <aside id="side-panel">
+        <div id="turn-order-box">
+          <h3>Turn order</h3>
+          <div id="turn-order"></div>
+        </div>
+        <div id="unit-panel"></div>
+        <div id="forecast-panel"></div>
+        <div id="log-box"><h3>Battle log</h3><div id="battle-log"></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <div class="end-card">
+      <p class="kicker" id="end-kicker">MISSION COMPLETE</p>
+      <h1 id="end-title">VICTORY</h1>
+      <div id="end-grade">S</div>
+      <div id="end-score">0</div>
+      <div id="end-stats"></div>
+      <div class="title-buttons">
+        <button id="next-btn" class="big-play">▶ NEXT MISSION</button>
+        <button id="retry-btn" class="mode-btn">Replay mission</button>
+        <button id="end-menu-btn" class="mode-btn">Main menu</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
